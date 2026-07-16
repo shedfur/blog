@@ -9,6 +9,69 @@ export const metadata = {
 };
 
 <BlogLayout metadata={metadata}>
-    What are you doing here. I am still writting this :/ ...............................
+  The goal of this project was to learn about websockets and build a production
+  grade project about something I truly enjoyed. It has been a while since I started 
+  working on this and it has gone through many states of refactoring.
+
+  I have learnt many lessons while building this project. I'll mention a few of them here:
+
+  Your code is never perfect; It may be close to perfect but by the nature of code, it's 
+  meant to change and evolve. Don't be afraid to refactor, change things, remove things or start again from zero.
+
+  Don't be afraid of abstractions, I went with the decision not to use standard libraries 
+  for the chess logic, which in hindsight was not so bad, but my initial setup was a mess and it 
+  would have been much quicker if I had just used those libraries.
+
+  A lot of things can be solved when you just sit down and do things.
+
+  ## The First Draft
+
+  The first rendition was messy, it was a single, large HTML file and a basic NodeJs backend.
+  The point of it was just to make something that worked and it worked but adding additional 
+  features to it was not super easy.
+
+  ## The Second Draft
+
+  The client was ported to NextJS, I created an API in NextJS to communicate with the DB.
+
+  The backend handled socket communications, storing all the live players, games etc.
+
+  The biggest issue in this was the game logic was duplicated in both the frontend and the 
+  backend, which was not optimal to say the least.
+
+  ### Here's how it worked
+
+  -> A player plays a move -> the client verifies if the move is valid -> the client sends the 
+  move to the server -> the server verifies if the move is valid -> the server plays the move ->
+  the server sends the confirmation.
+
+  ### Another problem
+
+  The client never played the move, it only sent the move to the server; waited for its response 
+  and then updated the state of the game. This was slow because the server communication takes time.
+  This was resolved in the future draft.
+
+  ## The Final Draft
+
+  ### The port to TypeScript
+  Everyone who has worked on Javascript on a decent size project knows that after a while everything 
+  becomes a mess. Human mind need types to comprehend code. This was a very fruitfull decision.
+
+  ### Using Redis
+  What happens when in between games, the server crashes or restarts. If the onlinePlayers and liveGames 
+  are being stored in memory, the are all lost.
+
+  Redis provides a persistent memory, which would be required if you intend to create a multiserver 
+  Backend.
+
+  ### Common logic
+  Created a monolith and a package containing all the chess logic which would be 
+  used in both the client and the server.
+
+  ### Matchmaking
+  Implemented Elo based Matchmaking
+
+
+
 </BlogLayout>
 

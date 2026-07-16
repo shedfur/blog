@@ -5,7 +5,10 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       <h1 className='text-4xl mt-8 mb-3'>{children}</h1>
     ),
     h2: ({ children }) => (
-      <h2 className='text-2xl mt-5 mb-2'>{children}</h2>
+      <h2 className='text-2xl mt-10 mb-2'>{children}</h2>
+    ),
+    h3: ({ children }) => (
+      <h3 className='text-xl mt-5 mb-2'>{children}</h3>
     ),
     ul: ({ children }) => (
       <ul className='list-disc list-inside pl-5'>{children}</ul>

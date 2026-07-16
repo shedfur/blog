@@ -31,7 +31,7 @@ export const metadata = {
     2. Gyn
     3. Nginx
   
-  # AI is not your friend
+  ## AI is not your friend
   As a self proclaimed AI enjoyer and exploiter, I can comfortably say that LLM's are not there yet; and all it took me to realise that was to work on something 
   that was badly documented.
   LLM's are only good when there is a vast amount of documentation, public discussion on the internet. Otherwise, the LLM's will hallucinate like a crazy bitch that'll
@@ -54,7 +54,7 @@ export const metadata = {
   I gave up on LLM's after going round and round for hours trying to get background tasks to work, if only I just went deep into the github repo at the very start; 
   get your hands dirty, people.
 
-  # Background tasks
+  ## Background tasks
   Now that brings me to the background tasks which to be real was the biggest pain in my ass. I used [expo-task-manager]("https://docs.expo.dev/versions/latest/sdk/background-task/)
   and one thing I am sure of is that it's a badly documented mess.
   <Code code={`
@@ -70,11 +70,11 @@ export const metadata = {
 
   Background tasks are cool and implementing them I somewhat learned how much control apps have on the OS, the restrictions IOS and android apply on there apps.
 
-  # How notifications work right now
+  ## How notifications work right now
   As of today, a notification is scheduled every time a background task runs (ideally every 15 minutes) and a notification has not beend already scheduled; 
   but due to OS restrictions that 15 minutes is only an indication to the OS. 
   A notification would be scheduled for 7 am after calculating the number of contests on that day.
-  ## A problem
+  ### A problem
   Notification could be scheduled at 11pm for the next day @7am or the notification could be scheduled at 6am for the same day @7am.
   
   If the notification is scheduled at 11pm, the number of contests would be calculated for the preceding day and since the notification scheduler calculates the 
