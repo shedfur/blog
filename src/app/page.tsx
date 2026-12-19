@@ -1,24 +1,13 @@
-import fs from "fs";
+import { alternates } from "@/lib/site";
+import { getPublishedPosts } from "@/lib/posts";
 import Link from "next/link";
-import PostDate, { parsePostDate } from "@/post-date";
+import PostDate from "@/post-date";
 import Flight from "./flight";
 
-interface Post {
-  title: string;
-  description: string;
-  date: Date;
-  slug: string;
-}
+export const metadata = { alternates: alternates("/") };
 
 export default async function Home() {
-  const posts: Post[] = [];
-  for (const file of fs.readdirSync("src/content")) {
-    const { metadata } = await import(`@/content/${file}`);
-    if (!metadata.hide) {
-      posts.push({ ...metadata, date: parsePostDate(metadata.published) });
-    }
-  }
-  posts.sort((a, b) => b.date.valueOf() - a.date.valueOf());
+  const posts = await getPublishedPosts();
 
   return (
     <>
@@ -29,7 +18,7 @@ export default async function Home() {
       <ul className="posts">
         {posts.slice(0, 10).map((post) => (
           <li key={post.slug}>
-            <Link href={`/${post.slug}`}>
+            <Link href={`/${encodeURIComponent(post.slug)}`}>
               <PostDate date={post.date} />
               <h2>{post.title}</h2>
               <p>{post.description}</p>

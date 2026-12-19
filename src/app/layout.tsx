@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Blog",
-  description: "just a blog",
+  metadataBase: site.url,
+  title: { default: site.title, template: `%s | ${site.title}` },
+  description: site.description,
   icons: { icon: "/r.png" },
 };
 

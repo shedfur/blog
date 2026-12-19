@@ -1,25 +1,18 @@
 import Link from "next/link";
-import PostDate, { parsePostDate } from "./post-date";
+import PostDate from "./post-date";
+import type { Post } from "./lib/posts";
 
-interface PostMetadata {
-  title: string;
-  description: string;
-  published: string;
-}
-
-export default function BlogLayout({ children, metadata }: {
-  children: React.ReactNode;
-  metadata: PostMetadata;
-}) {
+export default function BlogLayout({ post }: { post: Post }) {
+  const { date, title, description, Content } = post;
   return (
     <article>
       <Link className="back" href="/">← All posts</Link>
       <header>
-        <PostDate date={parsePostDate(metadata.published)} />
-        <h1>{metadata.title}</h1>
-        <p>{metadata.description}</p>
+        <PostDate date={date} />
+        <h1>{title}</h1>
+        <p>{description}</p>
       </header>
-      <div className="post-body">{children}</div>
+      <div className="post-body"><Content /></div>
     </article>
   );
 }
