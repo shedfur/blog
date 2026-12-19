@@ -1,57 +1,45 @@
 import fs from "fs";
 import Link from "next/link";
+import PostDate, { parsePostDate } from "@/post-date";
+import Flight from "./flight";
 
-interface metadata {
-  title: string,
-  description: string,
-  published: string,
-  slug: string
+interface Post {
+  title: string;
+  description: string;
+  date: Date;
+  slug: string;
 }
 
 export default async function Home() {
-  const folder = fs.readdirSync(process.cwd() + "/src/content");
-  const blogs: {
-    date: Date;
-    matter: metadata
-  }[] = [];
-
-  for (const file of folder) {
-    console.log(file);
+  const posts: Post[] = [];
+  for (const file of fs.readdirSync("src/content")) {
     const { metadata } = await import(`@/content/${file}`);
-    if (metadata.hide) continue;
-    console.log("metadata", metadata);
-    blogs.push({
-      date: new Date(metadata.published),
-      matter: metadata
-    });
+    if (!metadata.hide) {
+      posts.push({ ...metadata, date: parsePostDate(metadata.published) });
+    }
   }
-
-  blogs.sort((a, b) => {
-    return b.date.valueOf() - a.date.valueOf()
-  })
-
-  const top10 = blogs.slice(0, 10)
-  console.log(top10)
+  posts.sort((a, b) => b.date.valueOf() - a.date.valueOf());
 
   return (
-    <div className="max-w-[760px] w-[100%] flex flex-col gap-8">
-      <h1>BLOGS</h1>
-      <ul className="p-0 flex flex-col gap-3">
-        {top10.map((blog, index) => {
-          return (
-            <li key={index}>
-              <Link className="hover:text-blue-400 text-2xl" href={`/${blog.matter.slug}`}>
-                <div className="flex items-center justify-between">
-                  <h2>{blog.matter.title}</h2>
-
-                  <p className="text-sm text-right shrink-0">- {blog.date.toDateString()}</p>
-                </div>
-                <p className="text-gray-500 text-lg">{blog.matter.description}</p>
-              </Link>
-            </li>
-          )
-        })}
+    <>
+      <header className="masthead">
+        <h1>Blog<span>.</span></h1>
+        <Flight />
+      </header>
+      <ul className="posts">
+        {posts.slice(0, 10).map((post) => (
+          <li key={post.slug}>
+            <Link href={`/${post.slug}`}>
+              <PostDate date={post.date} />
+              <h2>{post.title}</h2>
+              <p>{post.description}</p>
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 19 19 5M6 5h13v13" />
+              </svg>
+            </Link>
+          </li>
+        ))}
       </ul>
-    </div>
+    </>
   );
 }

@@ -1,56 +1,170 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@layer theme, base, components, utilities;
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fcfbf8;
+  --foreground: #23211f;
+  --muted: #605e59;
+  --rule: #dedbd5;
+  --accent: #ef602e;
+  --link: #b63c11;
 }
-
-
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #161616;
-    --foreground: #ededed;
+    --background: #191918;
+    --foreground: #f5f3ee;
+    --muted: #bcb9b3;
+    --rule: #41413f;
+    --accent: #ff885b;
+    --link: var(--accent);
+  }
+
+  .masthead g[transform] {
+    color: #28221e;
   }
 }
 
-div {
-  box-sizing: border-box;
-  max-width: 100%;
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-html, body {
-  max-width: 100vw;
-  overflow-x: hidden;
+main {
+  width: min(47rem, 100% - 2.75rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 8vh, 6rem) 0 5rem;
 }
-@layer base{
 
-    body {
-      
-      background: var(--background);
-      color: var(--foreground);
-      font-family: "Lexend";
-    }
-    
-    main{
-      padding: 5%;
-      max-width: 1280px;
-      margin: 0 auto;
-      overflow-x: hidden;
-      width: 100%;
-    }
-    
-    h1{
-      font-weight: 700;
-    }
-    
-    h2{
-      font-weight: 600;
-    }
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: bold;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
 
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid currentColor;
+}
+
+.masthead h1 {
+  font-size: clamp(3.25rem, 8vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.masthead span, .posts svg {
+  color: var(--accent);
+}
+
+.masthead svg {
+  width: min(47%, 15rem);
+}
+
+time {
+  display: block;
+  font: 0.84rem/1.5 ui-monospace, monospace;
+  color: var(--muted);
+}
+
+.posts a {
+  position: relative;
+  display: block;
+  padding: 2rem 2.5rem 2rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.posts svg {
+  position: absolute;
+  top: 4.15rem;
+  right: 0.2rem;
+}
+
+.posts h2 {
+  font-size: clamp(1.56rem, 4vw, 2rem);
+  margin: 0.5rem 0;
+}
+
+.posts p, article header p {
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.posts a:is(:hover, :focus-visible) h2, .back, .post-body a {
+  color: var(--link);
+}
+
+.back:hover, .post-body a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+article {
+  max-width: 42rem;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+
+article header {
+  margin: 3rem 0 2rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+article h1 {
+  margin: 0.6rem 0 0.85rem;
+  font-size: clamp(2.2rem, 6vw, 3.1rem);
+}
+
+.post-body {
+  font-size: clamp(1.0625rem, 2vw, 1.15rem);
+  line-height: 1.75;
+}
+
+.post-body > * + * {
+  margin-top: 1.15em;
+}
+
+.post-body h2, .post-body h3 {
+  margin-top: 1.6em;
+  font-size: 1.65em;
+}
+
+.post-body h3 {
+  font-size: 1.3em;
+}
+
+.post-body :is(h2, h3) + * {
+  margin-top: 0.55em;
+}
+
+.post-body ul, .post-body ol {
+  padding-left: 1.4em;
+  list-style: revert;
+}
+
+.post-body blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1em;
+  color: var(--muted);
+}
+
+@media (max-width: 36rem) {
+  .posts a { padding: 1.5rem 0; }
+  .posts svg { top: 1.5rem; width: 18px; }
+  .posts p, article header p { font-size: 1rem; }
+}
+
+pre {
+  background: #282c34;
+  padding-block: 1rem;
 }
 
 pre {
@@ -90,11 +204,6 @@ code[data-line-numbers] > [data-line]::before {
   @apply inline-block w-4 mr-4 text-right text-gray-500;
 }
 
-.prose {
-  @apply max-w-[55rem] sm:text-lg md:text-xl !leading-7 sm:!leading-9;
-  overflow-x: hidden;
-  max-width: 100%;
-}
 
 pre [data-line] {
   @apply px-4 border-l-2 border-l-transparent;
